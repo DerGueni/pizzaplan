@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17110d">
+<title>Rundgang – Gabriel's · Café · Pizzeria · Ristorante</title>
+<meta name="description" content="Virtueller Rundgang durch das Gabriel's in Postbauer-Heng.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6efe2' stroke='%23a4472a' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%233d6a3a' stroke-width='2' stroke-dasharray='3 4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='32' fill='%23a4472a'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/rundgang.css">
+</head>
+<body>
+<canvas id="buehne" aria-label="3D-Rundgang durch das Gabriel's"></canvas>
+
+<div id="marken" aria-hidden="true"></div>
+<button id="gennaroFlaeche" type="button" title="Begrüßung noch einmal abspielen" aria-label="Begrüßung noch einmal abspielen" hidden></button>
+
+<header class="kopf">
+  <a class="marke" href="../" title="Zur Webseite"><span class="marke-name">Gabriel's</span><span class="marke-zusatz">Rundgang</span></a>
+  <span class="kopf-luecke"></span>
+  <button id="tonAn" class="chip" type="button" hidden>Ton an</button>
+  <a class="chip" href="../" title="Rundgang verlassen und zur Webseite">Zur Webseite</a>
+</header>
+
+<nav id="liste" class="liste" hidden aria-label="Stationen"></nav>
+
+<footer class="fuss" id="fuss" hidden>
+  <div class="text">
+    <span class="titel" id="titel"></span><span class="zeile" id="zeile"></span>
+  </div>
+  <div class="leiste">
+    <button id="zurueck" class="knopf" type="button" title="Eine Station zurück (Pfeil links)">‹ Zurück</button>
+    <button id="zaehler" class="knopf zaehler" type="button" title="Alle Stationen anzeigen" aria-expanded="false"></button>
+    <button id="weiter" class="knopf voll" type="button" title="Zur nächsten Station (Pfeil rechts)">Weiter ›</button>
+  </div>
+</footer>
+
+<div id="start" class="start">
+  <div class="start-karte">
+    <p class="start-ober">Café · Pizzeria · Ristorante</p>
+    <h1>Gabriel's</h1>
+    <p class="start-unter">Virtueller Rundgang</p>
+    <button id="los" class="knopf voll gross" type="button" disabled>Rundgang wird geladen …</button>
+    <p class="start-hinweis">Ziehen zum Umsehen · Tippen zum Weitergehen · mit Ton</p>
+  </div>
+</div>
+
+<video id="gennaroVideo" src="video/gennaro_begruessung.mp4" playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#f6efe2;background:#17110d;font:18px sans-serif;padding:24px;text-align:center">Für den Rundgang wird JavaScript benötigt.</p></noscript>
+<script type="module" src="assets/rundgang.js"></script>
+</body>
+</html>

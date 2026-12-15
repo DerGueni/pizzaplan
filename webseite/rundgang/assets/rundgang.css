@@ -1,0 +1,95 @@
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/CormorantGaramond-normal-600-latin.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/CormorantGaramond-italic-500-latin.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/SourceSans3-normal-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/SourceSans3-normal-600-latin.woff2) format("woff2")}
+
+:root{
+  --papier:#f6efe2;--papier2:#efe4d0;--tinte:#2b231d;--terra:#a4472a;--terra-d:#863620;--linie:#d9c8ad;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --glas:rgba(30,23,18,.74);
+  --ol:env(safe-area-inset-left,0px);--or:env(safe-area-inset-right,0px);--oo:env(safe-area-inset-top,0px);--ou:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#17110d;color:var(--papier);font:400 16px/1.35 var(--sans);overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+body{position:fixed;inset:0}
+#buehne{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#buehne.zieht{cursor:grabbing}
+/* Das Video liegt unsichtbar hinter der 3D-Fläche; sein Bild wird in die Szene übertragen */
+#gennaroVideo{position:absolute;left:0;top:0;width:180px;height:320px;z-index:-1;pointer-events:none}
+
+/* Kopf */
+.kopf{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:calc(var(--oo) + 10px) calc(var(--or) + 12px) 18px calc(var(--ol) + 14px);background:linear-gradient(rgba(15,10,7,.62),rgba(15,10,7,0));pointer-events:none;z-index:5}
+.kopf>*{pointer-events:auto}
+.kopf-luecke{flex:1;pointer-events:none}
+.marke{display:flex;align-items:baseline;gap:8px;color:var(--papier);text-decoration:none;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.marke-name{font:italic 500 27px/1 var(--serif)}
+.marke-zusatz{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.82}
+.chip{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(246,239,226,.38);background:var(--glas);color:var(--papier);font:600 13.5px/1 var(--sans);text-decoration:none;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
+.chip:hover{border-color:var(--papier)}
+#tonAn{background:var(--terra);border-color:var(--terra)}
+[hidden]{display:none!important}
+
+/* Fuß */
+.fuss{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:34px calc(var(--or) + 16px) calc(var(--ou) + 12px) calc(var(--ol) + 16px);background:linear-gradient(rgba(15,10,7,0),rgba(15,10,7,.78) 58%);pointer-events:none;z-index:5}
+.fuss>*{pointer-events:auto}
+.text{flex:1;min-width:0;display:flex;align-items:baseline;gap:12px;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+.titel{font:600 25px/1.1 var(--serif);white-space:nowrap}
+.zeile{font:400 15.5px/1.3 var(--sans);color:var(--papier2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leiste{display:flex;gap:8px;flex:none}
+.knopf{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(246,239,226,.5);background:var(--glas);color:var(--papier);font:600 15px/1 var(--sans);cursor:pointer;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .15s,border-color .15s,transform .15s,opacity .15s}
+.knopf:hover{border-color:var(--papier)}
+.knopf:active{transform:scale(.97)}
+.knopf.voll{background:var(--terra);border-color:var(--terra);color:#fff}
+.knopf.voll:hover{background:var(--terra-d);border-color:var(--terra-d)}
+.knopf:disabled{opacity:.4;cursor:default}
+.knopf.zaehler{font-variant-numeric:tabular-nums;padding:0 13px}
+.knopf.gross{height:48px;padding:0 28px;font-size:17px}
+
+/* Stationsliste */
+.liste{position:absolute;right:calc(var(--or) + 16px);bottom:calc(var(--ou) + 62px);z-index:6;display:flex;flex-direction:column;padding:6px;border-radius:14px;background:rgba(30,23,18,.92);border:1px solid rgba(246,239,226,.22);box-shadow:0 12px 40px rgba(0,0,0,.5);max-height:min(62vh,440px);overflow:auto;min-width:210px}
+.liste button{display:flex;gap:10px;align-items:baseline;text-align:left;padding:7px 12px;border:0;border-radius:9px;background:transparent;color:var(--papier);font:400 15px/1.2 var(--sans);cursor:pointer}
+.liste button:hover{background:rgba(246,239,226,.1)}
+.liste button.aktiv{background:var(--terra);color:#fff}
+.liste button i{font-style:normal;font-size:12px;opacity:.7;width:16px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Marken in der Szene */
+#marken{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.marke-punkt{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--papier);cursor:pointer;pointer-events:auto;will-change:transform;transition:opacity .25s}
+.marke-punkt.aus{opacity:0;pointer-events:none}
+.marke-punkt .ring{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.92);background:rgba(164,71,42,.86);display:grid;place-items:center;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.marke-punkt .ring::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:puls 2.2s ease-out infinite}
+.marke-punkt .ring svg{width:20px;height:20px}
+.marke-punkt .wort{font:600 13px/1 var(--sans);padding:5px 10px;border-radius:999px;background:var(--glas);white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.marke-punkt:hover .ring{background:var(--terra-d)}
+@keyframes puls{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+#gennaroFlaeche{position:absolute;left:0;top:0;z-index:2;padding:0;border:0;background:transparent;cursor:pointer;border-radius:6px}
+
+/* Start */
+.start{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 45%,rgba(20,14,10,.55),rgba(12,8,6,.9));transition:opacity .7s ease}
+.start.weg{opacity:0;pointer-events:none}
+.start-karte{text-align:center;max-width:420px}
+.start-ober{margin:0 0 6px;font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--linie)}
+.start h1{margin:0;font:italic 500 clamp(64px,17vw,96px)/1 var(--serif);color:var(--papier);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.start-unter{margin:8px 0 26px;font:600 24px/1.1 var(--serif);color:var(--papier2)}
+.start-hinweis{margin:18px 0 0;font-size:14px;color:rgba(246,239,226,.72)}
+
+@media (max-width:720px){
+  .marke-name{font-size:24px}
+  .fuss{flex-direction:column;align-items:stretch;gap:9px;padding:30px calc(var(--or) + 12px) calc(var(--ou) + 10px) calc(var(--ol) + 12px)}
+  .text{flex-direction:column;align-items:flex-start;gap:2px}
+  .titel{font-size:21px}
+  .zeile{font-size:14px;white-space:normal;max-width:100%}
+  .leiste{gap:7px}
+  .leiste .knopf{flex:1;height:36px;font-size:14.5px;padding:0 10px}
+  .leiste .zaehler{flex:none}
+  .liste{right:calc(var(--or) + 12px);left:calc(var(--ol) + 12px);bottom:calc(var(--ou) + 54px)}
+  .marke-punkt .ring{width:40px;height:40px}
+}
+@media (max-height:480px){
+  .fuss{padding-top:18px}
+  .liste{max-height:58vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .marke-punkt .ring::before{animation:none}
+}
