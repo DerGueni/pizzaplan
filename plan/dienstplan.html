@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Dienstplan Pizzeria Gabriels</title>
+<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:14px/1.35 "Segoe UI",system-ui,Arial,sans-serif;color:#111;background:#fff;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}h1,h2{font-weight:500;margin:0}
+.knopf{border:1px solid #bbb;background:#f3f3f3;border-radius:4px;padding:6px 11px;min-height:34px}.knopf:hover{background:#e4e4e4}
+.knopf.haupt{background:var(--h);border-color:var(--h);color:#fff}.knopf.haupt:hover{filter:brightness(1.12)}.knopf:disabled{opacity:.4;cursor:default}
+.knopf.weg{color:#a11}
+.leiste{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 10px}.luft{flex:1}
+.hinweis{background:#e3f4f8;border:1px solid #9fd3df;border-radius:4px;padding:6px 10px;margin:8px 10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:10px}
+#dlg.auf{display:flex}#dlgi{background:#fff;border-radius:8px;width:100%;max-width:430px;max-height:88vh;overflow:auto;padding:14px 16px}
+#dlgi.breit{max-width:900px}#dlgi h2{font-size:18px;margin-bottom:9px;padding-right:34px}#dlgi .zu{float:right;border:0;background:none;font-size:22px;line-height:1;padding:4px 8px;margin:-4px -8px 0 0}
+#dlgi label{display:block;margin:8px 0 2px;color:#333}#dlgi input:not([type=color]):not([type=checkbox]),#dlgi select{width:100%;height:36px;border:1px solid #aaa;border-radius:4px;padding:0 8px;background:#fff;font-size:16px}
+.zwei{display:flex;gap:10px}.zwei>*{flex:1;min-width:0}.fuss{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.warn{background:#fff0dc;border:1px solid #f0a040;border-radius:4px;padding:7px 9px;margin-top:10px}
+.zeile{display:flex;gap:8px;padding:6px 2px;border-bottom:1px solid #ddd;width:100%;text-align:left}.zeile>:last-child{margin-left:auto}
+button.zeile{border-width:0 0 1px;background:none}button.zeile:hover{background:#f2f2f2}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#222;color:#fff;border-radius:5px;padding:9px 15px;display:none;z-index:60}
+video{width:100%;display:block;background:#000;border-radius:4px}
+@media print{.keindruck,#dlg,#toast,.hinweis{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 landscape;margin:8mm}}
+
+:root{--h:#9e2a2b}header{background:var(--h);color:#fff;display:flex;align-items:center;gap:6px;padding:6px 10px;flex-wrap:wrap}header h1{font-size:18px;margin-right:10px}
+nav{display:flex;gap:2px}nav button{border:0;background:none;color:#fff;padding:7px 11px;border-radius:4px}nav button:hover{background:rgba(255,255,255,.18)}nav button.an{background:#fff;color:#111}
+header .klein{border:1px solid rgba(255,255,255,.6);background:none;color:#fff;border-radius:4px;padding:5px 9px}header .klein:hover{background:rgba(255,255,255,.18)}
+#zeit{font-size:17px;padding:0 6px}.rahmen{overflow-x:auto;padding:0 10px 14px}
+table{border-collapse:separate;border-spacing:0;width:100%}th,td{border:solid #cbc6bf;border-width:0 1px 1px 0;text-align:center;padding:0;height:40px}th{background:var(--h);color:#fff;font-weight:500;padding:4px 2px;border-top-width:1px}
+th:first-child,td:first-child{position:sticky;left:0;z-index:2;text-align:left;padding:2px 8px;border-left-width:1px;white-space:nowrap}td:first-child{background:#f3f1ee}
+th.heute{background:#c98a00}td.so{background:#f0ece6}td button.f{width:100%;height:100%;min-height:39px;border:0;background:none;padding:1px;line-height:1.2}td button.f:hover{box-shadow:inset 0 0 0 2px #555}
+td button.name{border:0;background:none;padding:6px 0;text-align:left}td button.name:hover{text-decoration:underline}.woche table{table-layout:fixed}.woche th:first-child{width:120px}.woche th:last-child{width:76px}
+.woche .kz,.monat .lz{display:none}.monat .f{font-size:11.5px;line-height:1.1!important}.zn{width:58px;height:32px;border:1px solid #aaa;border-radius:4px;text-align:center;font-size:16px}.monat td,.monat th{min-width:29px;height:30px}.monat td button.f{min-height:29px}.monat th{font-size:12px}tr.sum td{background:#e9e4dd}
+.legende{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 14px}.legende span{border-radius:3px;padding:2px 8px}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:7px}.wahl button{border:1px solid #999;border-radius:5px;min-height:40px;padding:4px}.wahl button:hover,.wahl .an{box-shadow:0 0 0 2px #222}
+.person table{max-width:640px}.person td,.person th{height:30px}.einst{display:grid;grid-template-columns:minmax(260px,1fr) minmax(320px,2fr);gap:22px;padding:4px 10px 20px}.einst h2{font-size:17px;margin:6px 0}
+select.w{height:34px;border:1px solid #bbb;border-radius:4px;background:#fffbe6;padding:0 8px;font-size:16px}.farb{border-radius:3px;padding:1px 8px}
+@media(max-width:700px){header{padding:4px 6px}header h1{font-size:15px}nav{order:9;width:100%}nav button{flex:1;padding:6px 2px}.leiste{padding:5px 6px;gap:4px}#zeit{font-size:14px;padding:0 2px}.rahmen{padding:0 4px 8px}
+.woche th:first-child{width:64px}.woche th:last-child{width:36px}.woche th,.woche td{font-size:12px}.woche td:first-child,.woche th:first-child{padding:2px 3px}.woche .kz{display:block}.woche .lz{display:none}.einst{grid-template-columns:1fr}.legende{padding:0 6px 10px;font-size:12px}}
+@media print{.rahmen{overflow:visible}td button.f{min-height:0}.legende{padding-top:4px}}
+</style></head><body>
+<header class="keindruck"><h1>Dienstplan Gabriels</h1><nav><button data-a="woche">Woche</button><button data-a="monat">Monat</button><button data-a="person">Mitarbeiter</button><button data-a="einst">Team</button></nav><span class="luft"></span>
+<button class="klein" title="Letzten Schritt zurücknehmen" onclick="zurueck()">↶</button><button class="klein" title="Diese Ansicht drucken" onclick="print()">Drucken</button><button class="klein" title="Kurzes Erklärvideo ansehen" onclick="video()">Video</button></header>
+<main id="m"></main>
+<script>
+const KEY='gabriels_dienstplan',VIDEO='dienstplan.mp4';
+'use strict';
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TG=['Mo','Di','Mi','Do','Fr','Sa','So'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const z2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate());
+const dat=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const plus=(s,n)=>{const d=dat(s);d.setDate(d.getDate()+n);return iso(d)};
+const wt=s=>(dat(s).getDay()+6)%7,montag=s=>plus(s,-wt(s)),heute=()=>iso(new Date());
+const kurz=s=>s.slice(8)+'.'+s.slice(5,7)+'.',lang=s=>kurz(s)+s.slice(0,4);
+const kw=s=>{const d=dat(plus(montag(s),3)),j=new Date(d.getFullYear(),0,1);return Math.floor(Math.round((d-j)/864e5)/7)+1};
+const monatstage=m=>{const[a,b]=m.split('-').map(Number);return Array.from({length:new Date(a,b,0).getDate()},(_,i)=>m+'-'+z2(i+1))};
+const monatPlus=(m,n)=>{const[a,b]=m.split('-').map(Number);return iso(new Date(a,b-1+n,1)).slice(0,7)};
+const min=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+const std=(v,b,p)=>v&&b?Math.max(0,((min(b)-min(v)+1440)%1440-(+p||0))/60):0;
+const zahl=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2});
+let D,alt=[];
+function laden(){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}if(!D||!D.team)D=beispiel()}
+function sichern(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Speichern hat nicht geklappt. Bitte eine Sicherungsdatei anlegen.')}}
+function aendern(f,text){alt.push(JSON.stringify(D));if(alt.length>50)alt.shift();f();sichern();zeichne();if(text)toast(text)}
+function zurueck(){if(!alt.length)return toast('Nichts zum Zurücknehmen');D=JSON.parse(alt.pop());sichern();zeichne();toast('Letzter Schritt zurückgenommen')}
+const neuId=l=>l.reduce((m,x)=>Math.max(m,x.id),0)+1;
+const person=id=>D.team.find(p=>p.id===id);
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600)}
+/* Ein Fenster; die Zurück-Taste des Handys schließt es, statt die Seite zu verlassen */
+function fenster(titel,html,breit){const i=$('#dlgi');i.className=breit?'breit':'';i.innerHTML='<button class="zu" title="Schließen" onclick="zu()">×</button><h2>'+esc(titel)+'</h2>'+html;
+ $('#dlg').classList.add('auf');if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'')}
+function weg(){$('#dlg').classList.remove('auf');$('#dlgi').innerHTML=''}
+function zu(){weg();if(history.state&&history.state.dlg)history.back()}
+addEventListener('popstate',weg);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dlg').classList.contains('auf'))zu()});
+function datei(name,text,typ){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:typ}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function sicherungLaden(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{const n=JSON.parse(t);if(n.art!==KEY||!n.team)throw 0;aendern(()=>D=n,'Sicherung geladen');zu()}).catch(()=>toast('Diese Datei passt nicht zu diesem Plan.'))}
+function video(){fenster('So geht’s',`<video src="${VIDEO}" controls autoplay playsinline></video>`,true)}
+function leeren(){fenster('Eigene Daten beginnen','<p>Die ausgedachten Einteilungen werden entfernt. Namen und Zeiten bleiben stehen.</p><div class="fuss"><button class="knopf haupt" onclick="leerenJa()">Einteilungen entfernen</button><button class="knopf" onclick="zu()">Abbrechen</button></div>')}
+function beispielHinweis(){return D.beispiel?'<div class="hinweis keindruck">Beispiel: Die Einteilung ist ausgedacht. <button class="knopf" onclick="google()">Aus Google Kalender übernehmen</button><button class="knopf" onclick="leeren()">Eigenen Plan beginnen</button></div>':''}
+function sicherungsKnoepfe(){return `<div class="fuss"><button class="knopf" onclick="datei('Sicherung_'+KEY+'_'+heute()+'.json',JSON.stringify({...D,art:KEY}),'application/json')">Sicherung speichern</button><label class="knopf" style="margin:0">Sicherung laden<input type="file" accept=".json" hidden onchange="sicherungLaden(this)"></label></div><p>Der Plan ist nur auf diesem Gerät gespeichert. Mit der Sicherung kommt er auf ein anderes Gerät.</p>`}
+document.addEventListener('DOMContentLoaded',()=>{document.body.insertAdjacentHTML('beforeend','<div id="dlg"><div id="dlgi"></div></div><div id="toast"></div>');
+ $('#dlg').addEventListener('mousedown',e=>{if(e.target.id==='dlg')zu()});laden();zeichne();if(location.hash==='#video')video()});
+
+/* ---- Google Kalender: Datei (ics oder zip) einlesen und ausgeben ---- */
+async function zipLesen(buf){const v=new DataView(buf),u=new Uint8Array(buf),o=[];let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+ let p=v.getUint32(e+16,true);for(let n=v.getUint16(e+10,true);n--;){const art=v.getUint16(p+10,true),gr=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),l=v.getUint32(p+42,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));
+  if(/\.ics$/i.test(name)){const s=l+30+v.getUint16(l+26,true)+v.getUint16(l+28,true),d=u.slice(s,s+gr);o.push(art===8?await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(d))}
+  p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}return o}
+function icsZeit(w,par){const m=/^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)\d*(Z?))?/.exec(w);if(!m)return null;if(!m[4])return{t:`${m[1]}-${m[2]}-${m[3]}`,z:'',ganz:true};
+ if(m[6]){const d=new Date(Date.UTC(m[1],m[2]-1,m[3],m[4],m[5]));return{t:iso(d),z:z2(d.getHours())+':'+z2(d.getMinutes())}}return{t:`${m[1]}-${m[2]}-${m[3]}`,z:m[4]+':'+m[5]}}
+const tageZw=(a,b)=>Math.round((dat(b)-dat(a))/864e5);
+/* Liefert einzelne Termine {titel,t,v,b,ganz}; wiederkehrende werden im Zeitraum aufgelöst */
+function icsLesen(text,ab,bis){const ev=[];let c=null,tief=0,fremd=0;text.replace(/\r?\n[ \t]/g,'').split(/\r?\n/).forEach(z=>{if(z==='BEGIN:VEVENT'){c={ex:[]};tief=0;return}if(!c)return;if(z==='END:VEVENT'){ev.push(c);c=null;return}if(z.startsWith('BEGIN:')){tief++;return}if(z.startsWith('END:')){tief--;return}if(tief)return;
+  const m=/^([A-Z-]+)((?:;[^:"]*(?:"[^"]*")?)*):(.*)$/.exec(z);if(!m)return;const[,k,p,w]=m;if(k==='SUMMARY')c.titel=w.replace(/\\n/gi,'\n').replace(/\\([,;\\])/g,'$1');if(k==='DTSTART')c.s=icsZeit(w,p);if(k==='DTEND')c.e=icsZeit(w,p);if(k==='STATUS')c.st=w;if(k==='UID')c.uid=w;if(k==='RECURRENCE-ID')c.rid=icsZeit(w,p)?.t;if(k==='EXDATE')w.split(',').forEach(x=>{const q=icsZeit(x,p);if(q)c.ex.push(q.t)});if(k==='RRULE')c.r=Object.fromEntries(w.split(';').map(x=>x.split('=')))});
+ const weg=new Set(ev.filter(e=>e.rid).map(e=>e.uid+'|'+e.rid)),o=[];
+ for(const e of ev){if(!e.s||!e.titel||e.st==='CANCELLED')continue;const dau=e.s.ganz&&e.e?Math.max(1,tageZw(e.s.t,e.e.t)):1;
+  const dazu=t=>{for(let i=0;i<dau;i++){const x=plus(t,i);if(x>=ab&&x<=bis)o.push({titel:e.titel,t:x,v:e.s.z,b:e.e?.z||'',ganz:!!e.s.ganz})}};
+  if(!e.r){dazu(e.s.t);continue}const r=e.r,iv=+r.INTERVAL||1;if(!['DAILY','WEEKLY'].includes(r.FREQ)||(r.FREQ==='DAILY'&&r.BYDAY)){fremd++;continue}
+  const ende=r.UNTIL?icsZeit(r.UNTIL).t:bis,wo=(r.BYDAY||'').split(',').map(x=>['MO','TU','WE','TH','FR','SA','SU'].indexOf(x)).filter(x=>x>=0),m0=montag(e.s.t);let n=0;
+  for(let t=e.s.t;t<=ende&&t<=bis&&n<(+r.COUNT||1e9);t=plus(t,1)){const d=tageZw(e.s.t,t),ja=r.FREQ==='DAILY'?d%iv===0:Math.floor(tageZw(m0,t)/7)%iv===0&&(wo.length?wo.includes(wt(t)):wt(t)===wt(e.s.t));if(!ja)continue;n++;if(!e.ex.includes(t)&&!weg.has(e.uid+'|'+t))dazu(t)}}
+ return{o,fremd}}
+const glatt=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const UHR=/(?:von\s+)?(\d{1,2})(?:[:.](\d\d))?\s*(?:uhr)?\s*(?:-|–|—|bis)\s*(\d{1,2})(?:[:.](\d\d))?\s*(?:uhr\b|h\b)?/i,STAT=[['U',/\b(urlaub|ferie)\b/],['K',/\b(krank|malat[oa]|malattia)\b/],['F',/\b(frei|libero|libera|riposo)\b/]];
+/* „Annik 16-22, Franco 14-17“: jeder Name bekommt die Uhrzeit aus seinem Abschnitt, sonst die des Termins */
+function deuten(l,team){const T=team.map(p=>({p,x:new RegExp('(^|[^a-z0-9])'+glatt(p.name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])')})),e=[],fremd=new Map();let ohne=0;
+ for(const k of l)for(const teil of k.titel.split(/[,;\n+&\/]|\s+und\s+|\s+e\s+/i)){if(!teil.trim())continue;const g=glatt(teil),wer=T.filter(q=>q.x.test(g)),u=UHR.exec(teil),st=STAT.find(s=>s[1].test(g));let v=k.v,b=k.b;
+  if(u&&+u[1]<=24&&+u[3]<=24){v=z2(u[1]%24)+':'+(u[2]||'00');b=z2(u[3]%24)+':'+(u[4]||'00')}
+  if(!wer.length){const n=teil.replace(UHR,'').replace(/[^\p{L}\s'-]/gu,'').replace(/\b(uhr|urlaub|krank|frei)\b/gi,'').trim();if(n)fremd.set(n,(fremd.get(n)||0)+1);continue}
+  wer.forEach(q=>{if(st)e.push({p:q.p.id,t:k.t,st:st[0]});else if(v&&b&&v!==b)e.push({p:q.p.id,t:k.t,v,b,titel:teil});else ohne++})}
+ return{e,fremd,ohne}}
+let gl=null;
+function google(){fenster('Google Kalender',`<p><b style="font-weight:500">Aus Google übernehmen</b><br>1. Am Computer calendar.google.com öffnen.<br>2. Zahnrad, Einstellungen, „Importieren &amp; Exportieren“, dann „Exportieren“.<br>3. Die geladene Datei hier auswählen.</p><div class="fuss" style="margin-top:6px"><label class="knopf haupt" style="margin:0;color:#fff">Google-Datei auswählen<input id="gd" type="file" accept=".ics,.zip" hidden onchange="googleDatei(this)"></label></div>
+ <p style="margin-top:18px"><b style="font-weight:500">Nach Google übertragen</b><br>Speichert den Plan ab heute als Datei. In Google an derselben Stelle auf „Importieren“ gehen, am besten in einen eigenen Kalender.</p><div class="fuss" style="margin-top:6px"><button class="knopf" onclick="googleAus()">Plan für Google speichern</button></div>`)}
+async function googleDatei(inp){const f=inp.files[0];if(!f)return;try{const buf=await f.arrayBuffer(),k=new Uint8Array(buf,0,2),texte=k[0]===80&&k[1]===75?await zipLesen(buf):[new TextDecoder().decode(buf)];if(!texte.some(t=>t.includes('BEGIN:VCALENDAR')))throw 0;
+  const ab=plus(montag(heute()),-28),bis=plus(ab,7*30-1);gl={l:[],fremd:0};texte.forEach(t=>{const r=icsLesen(t,ab,bis);gl.l.push(...r.o);gl.fremd+=r.fremd})}catch(e){return toast('Das ist keine Kalenderdatei von Google.')}googleVorschau()}
+function googleVorschau(){const d=deuten(gl.l,D.team),t=d.e.map(x=>x.t).sort(),m=new Map();d.e.forEach(x=>m.set(x.p,(m.get(x.p)||0)+1));gl.namen=[...d.fremd].sort((a,b)=>b[1]-a[1]).slice(0,30);
+ fenster('Aus Google übernehmen',`<p>${d.e.length?`${d.e.length} Einteilungen gefunden, ${lang(t[0])} bis ${lang(t[t.length-1])}.`:'Zu den Namen im Team wurden keine Einteilungen gefunden.'}</p>${[...m].map(([p,n])=>`<div class="zeile"><span>${esc(person(p).name)}</span><span>${n}</span></div>`).join('')}
+ ${gl.namen.length?`<p style="margin:14px 0 4px">Diese Einträge passen zu keinem Namen. Bei Mitarbeitern bitte ankreuzen, dann werden sie angelegt:</p>${gl.namen.map(([n,z],i)=>`<label class="zeile" style="margin:0"><input type="checkbox" class="gn" value="${i}"><span>${esc(n)}</span><span>${z}</span></label>`).join('')}`:''}
+ ${d.ohne?`<div class="warn">${d.ohne} Einträge haben keine Uhrzeit und werden ausgelassen.</div>`:''}${gl.fremd?`<div class="warn">${gl.fremd} Serientermine mit besonderer Wiederholung werden ausgelassen.</div>`:''}
+ ${D.beispiel?'':'<label class="zeile" style="border:0"><input type="checkbox" id="ge" checked><span>Vorhandene Einteilungen in diesem Zeitraum ersetzen</span></label>'}<div class="fuss"><button class="knopf haupt" onclick="googleJa()">Übernehmen</button><button class="knopf" onclick="zu()">Abbrechen</button></div>`)}
+function googleJa(){const neu=$$('.gn:checked').map(x=>gl.namen[+x.value][0]),ers=!$('#ge')||$('#ge').checked,team=[...D.team];neu.forEach(n=>team.push({id:neuId(team),name:n,rolle:''}));const d=deuten(gl.l,team);if(!d.e.length)return toast('Es gibt nichts zu übernehmen');const t=d.e.map(x=>x.t).sort();let rest=0;
+ aendern(()=>{D.team=team;if(D.beispiel){leerDaten();delete D.beispiel}rest=googleRein(d.e,ers,t[0],t[t.length-1]);tag=t.find(x=>x>=montag(heute()))||t[t.length-1];ans=START},'Aus Google übernommen');if(!rest)zu();else fenster('Bitte prüfen',`<p>${rest} zweite Arbeitszeiten am selben Tag passen nicht in diesen Plan. Übernommen wurde jeweils die erste.</p><div class="fuss"><button class="knopf haupt" onclick="zu()">Verstanden</button></div>`)}
+function icsText(l){const f=(t,u)=>t.replace(/-/g,'')+'T'+u.replace(':','')+'00',q=s=>String(s||'').replace(/([\\;,])/g,'\\$1');
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gabriels//Plan//DE',...l.flatMap(d=>['BEGIN:VEVENT','UID:'+d.uid+'@gabriels-plan','DTSTAMP:'+f(heute(),'00:00')+'Z',...(d.v?['DTSTART:'+f(d.t,d.v),'DTEND:'+f(d.b<=d.v?plus(d.t,1):d.t,d.b)]:['DTSTART;VALUE=DATE:'+d.t.replace(/-/g,''),'DTEND;VALUE=DATE:'+plus(d.t,1).replace(/-/g,'')]),'SUMMARY:'+q(d.titel),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
+function googleAus(){const l=googleListe();if(!l.length)return toast('Ab heute ist nichts eingetragen');datei('Dienstplan_fuer_Google.ics',icsText(l),'text/calendar');zu()}
+
+const ST={F:['Frei','#ededed','–'],U:['Urlaub','#fff2a8','U'],K:['Krank','#f6c1c1','K']},BLAU='#cfe2f3';
+let ans='woche',tag=heute(),mon=heute().slice(0,7),wer=0;
+/* Eintrag je Tag und Person: {v:'16:00',b:'22:00'} oder 'F' / 'U' / 'K' */
+function beispiel(){const T=[['Gennaro','Leitung'],['Annik','Service'],['Bettina','Service'],['Valeria','Service'],['Filippo','Küche'],['Marisa','Küche'],['Adice','Küche'],['Franco','Vorbereitung']],
+ A='16:00-22:00',S='18:00-22:00',C='15:00-22:30',V='14:00-17:00',M=[['F',A,'F','F',C,'F','F',V],[A,'F','F',A,C,'F','F',V],[A,A,'F','F','F',C,'F',V],[A,A,'F',S,C,'F','F',V],[A,'F',S,A,C,'F',C,V],[A,S,S,A,C,C,'F',V],['12:00-22:00','12:00-17:00','F',A,'F',C,C,'F']];
+ const d={beispiel:true,pause:[6,30,9,45],team:T.map((t,i)=>({id:i+1,name:t[0],rolle:t[1]})),plan:{}};
+ const a=plus(montag(heute()),-7);for(let n=0;n<56;n++)M[n%7].forEach((x,i)=>{if(n>=21&&n<28&&i===3)x='U';const z=x.split('-');d.plan[plus(a,n)+'|'+(i+1)]=z[1]?{v:z[0],b:z[1]}:x});return d}
+const von=(t,p)=>D.plan[t+'|'+p];
+function h(e){if(!e||!e.v)return 0;const g=std(e.v,e.b,0),[a,x,c,y]=D.pause;return g-(g>c?y:g>a?x:0)/60}
+const summe=(tg,p)=>tg.reduce((a,t)=>a+h(von(t,p)),0),kz=z=>z.replace(/^0/,'').replace(':00','');
+const txt=e=>!e?'':e.v?e.v+' – '+e.b:ST[e][0],fa=e=>!e?'':e.v?BLAU:ST[e][1];
+function feld(t,p){const e=von(t,p.id),kurzform=!e?'&nbsp;':e.v?kz(e.v)+'<br>'+kz(e.b):ST[e][2];return `<td class="${wt(t)===6?'so':''}" style="${e?'background:'+fa(e):''}"><button class="f" title="${esc(p.name)}, ${TG[wt(t)]} ${lang(t)}: ${txt(e)||'noch nichts eingetragen'} – anklicken zum Ändern" onclick="waehle('${t}',${p.id})"><span class="lz">${txt(e)||'&nbsp;'}</span><span class="kz">${kurzform}</span></button></td>`}
+const nm=p=>`<td><button class="name" title="Plan von ${esc(p.name)} öffnen" onclick="wer=${p.id};mon='${ans==='woche'?tag.slice(0,7):mon}';geh('person')">${esc(p.name)}</button></td>`;
+const pfeile=(z,j,f)=>`<button class="knopf" title="Zurück" onclick="${f}(-1)">◀</button><span id="zeit">${z}</span><button class="knopf" title="Weiter" onclick="${f}(1)">▶</button><button class="knopf" onclick="${f}(0)">${j}</button>`;
+const legende=()=>`<div class="legende"><span style="background:${BLAU}">Arbeitszeit</span>${Object.values(ST).map(s=>`<span style="background:${s[1]}">${s[2]} = ${s[0]}</span>`).join('')}</div>`;
+function schrittW(n){tag=n?plus(tag,7*n):heute();zeichne()}function schrittM(n){mon=n?monatPlus(mon,n):heute().slice(0,7);zeichne()}
+function geh(a){ans=a;zeichne();scrollTo(0,0)}
+function zeichne(){$$('nav button').forEach(b=>{b.classList.toggle('an',b.dataset.a===ans);b.onclick=()=>geh(b.dataset.a)});if(!person(wer))wer=D.team[0]?.id||0;
+ let o=beispielHinweis();const H=heute();
+ if(ans==='woche'){const a=montag(tag),tg=TG.map((_,i)=>plus(a,i));
+  o+=`<div class="leiste">${pfeile(`KW ${kw(a)}: ${kurz(a)} – ${lang(tg[6])}`,'Heute','schrittW')}<span class="luft"></span><button class="knopf keindruck" title="Diese Woche in die nächste Woche übertragen" onclick="kopieren()">Woche kopieren</button></div><div class="rahmen woche"><table><tr><th>Name</th>${tg.map((t,i)=>`<th class="${t===H?'heute':''}">${TG[i]}<br>${kurz(t)}</th>`).join('')}<th title="Stunden in dieser Woche">Std.</th></tr>`+
+  D.team.map(p=>'<tr>'+nm(p)+tg.map(t=>feld(t,p)).join('')+`<td>${zahl(summe(tg,p.id))}</td></tr>`).join('')+
+  `<tr class="sum"><td>Im Dienst</td>${tg.map(t=>`<td><button class="f" title="Wer arbeitet an diesem Tag?" onclick="werDa('${t}')">${D.team.filter(p=>h(von(t,p.id))).length}</button></td>`).join('')}<td>${zahl(D.team.reduce((a,p)=>a+summe(tg,p.id),0))}</td></tr></table></div>`+legende()}
+ if(ans==='monat'){const tg=monatstage(mon),[j,m]=mon.split('-');o+=`<div class="leiste">${pfeile(MO[m-1]+' '+j,'Heute','schrittM')}</div><div class="rahmen monat"><table><tr><th>Name</th>${tg.map(t=>`<th class="${t===H?'heute':''}">${TG[wt(t)]}<br>${+t.slice(8)}</th>`).join('')}<th>Std.</th></tr>`+D.team.map(p=>'<tr>'+nm(p)+tg.map(t=>feld(t,p)).join('')+`<td>${zahl(summe(tg,p.id))}</td></tr>`).join('')+'</table></div>'+legende()}
+ if(ans==='person'){const tg=monatstage(mon),[j,m]=mon.split('-'),z=n=>tg.filter(t=>von(t,wer)===n).length;
+  o+=`<div class="leiste"><select class="w" title="Mitarbeiter auswählen" onchange="wer=+this.value;zeichne()">${D.team.map(p=>`<option value="${p.id}"${p.id===wer?' selected':''}>${esc(p.name)}</option>`).join('')}</select>${pfeile(MO[m-1]+' '+j,'Heute','schrittM')}</div><div class="rahmen person"><table><tr><th>Tag</th><th>Arbeitszeit</th><th>Std.</th></tr>`+
+  (person(wer)?tg.map(t=>{const e=von(t,wer);return `<tr><td>${TG[wt(t)]} ${kurz(t)}</td><td style="${e?'background:'+fa(e):''}"><button class="f" style="min-height:29px" title="Anklicken zum Ändern" onclick="waehle('${t}',${wer})">${txt(e)||'&nbsp;'}</button></td><td>${h(e)?zahl(h(e)):''}</td></tr>`}).join('')+`<tr class="sum"><td>Summe</td><td>${tg.filter(t=>h(von(t,wer))).length} Arbeitstage, ${z('U')} Urlaub, ${z('K')} krank</td><td>${zahl(summe(tg,wer))}</td></tr>`:'')+'</table></div>'}
+ if(ans==='einst')o+=`<div class="einst"><div><h2>Mitarbeiter</h2>${D.team.map(p=>`<button class="zeile" title="Ändern" onclick="teamF(${p.id})"><span>${esc(p.name)}</span><span>${esc(p.rolle)}</span></button>`).join('')}<div class="fuss"><button class="knopf haupt" onclick="teamF(0)">Neuer Mitarbeiter</button></div></div>
+ <div><h2>Pausen</h2><p>Diese Pausen werden bei den Stunden abgezogen.</p>${[0,2].map(i=>`<div class="leiste" style="padding:3px 0">Ab mehr als <input class="zn" type="number" min="0" value="${D.pause[i]}" onchange="pauseS(${i},this.value)"> Stunden: <input class="zn" type="number" min="0" value="${D.pause[i+1]}" onchange="pauseS(${i+1},this.value)"> Minuten</div>`).join('')}</div><div><h2>Google Kalender</h2><div class="fuss" style="margin:4px 0 14px"><button class="knopf" onclick="google()">Google Kalender</button></div><h2>Sicherung</h2>${sicherungsKnoepfe()}</div></div>`;
+ $('#m').innerHTML=o}
+function haeufig(){const m=new Map();Object.values(D.plan).forEach(e=>{if(e.v){const k=e.v+'-'+e.b;m.set(k,(m.get(k)||0)+1)}});const l=[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);['16:00-22:00','18:00-22:00','15:00-22:30','14:00-17:00','12:00-22:00','12:00-17:00'].forEach(k=>{if(!l.includes(k))l.push(k)});return l.slice(0,6).sort()}
+function waehle(t,p){const e=von(t,p),x=e?.v?e:{v:'16:00',b:'22:00'};fenster(person(p).name+', '+TG[wt(t)]+' '+lang(t),`<div class="zwei"><div><label>Von</label><input id="ev" type="time" step="900" value="${x.v}"></div><div><label>Bis</label><input id="eb" type="time" step="900" value="${x.b}"></div></div><div class="fuss"><button class="knopf haupt" onclick="zeitS('${t}',${p})">Uhrzeit speichern</button></div><p style="margin:14px 0 6px">Oder mit einem Klick:</p><div class="wahl">${haeufig().map(k=>{const[v,b]=k.split('-');return `<button class="${e?.v===v&&e?.b===b?'an':''}" style="background:${BLAU}" onclick="setze('${t}',${p},{v:'${v}',b:'${b}'})">${v} – ${b}</button>`}).join('')}${Object.entries(ST).map(([k,s])=>`<button class="${e===k?'an':''}" style="background:${s[1]}" onclick="setze('${t}',${p},'${k}')">${s[0]}</button>`).join('')}<button style="background:#fff" onclick="setze('${t}',${p},0)">Leer lassen</button></div>`)}
+function zeitS(t,p){const v=$('#ev').value,b=$('#eb').value;if(!v||!b||v===b)return toast('Bitte beide Uhrzeiten eintragen');setze(t,p,{v,b})}
+function setze(t,p,e){aendern(()=>{if(e)D.plan[t+'|'+p]=e;else delete D.plan[t+'|'+p]});zu()}
+function pauseS(i,w){aendern(()=>D.pause[i]=Math.max(0,+w||0),'Gespeichert')}
+function werDa(t){const l=D.team.filter(p=>h(von(t,p.id)));fenster('Im Dienst am '+TG[wt(t)]+' '+lang(t),l.map(p=>`<button class="zeile" onclick="waehle('${t}',${p.id})"><span>${esc(p.name)}</span><span>${txt(von(t,p.id))}</span></button>`).join('')||'Noch niemand eingeteilt.')}
+function kopieren(){const a=montag(tag),z=TG.some((_,i)=>D.team.some(p=>D.plan[plus(a,7+i)+'|'+p.id]));fenster('Woche kopieren',`<p>KW ${kw(a)} wird in die Woche ab ${lang(plus(a,7))} übertragen.</p>${z?'<div class="warn">Dort ist schon etwas eingetragen. Das wird ersetzt.</div>':''}<div class="fuss"><button class="knopf haupt" onclick="kopierenJa()">Übertragen</button><button class="knopf" onclick="zu()">Abbrechen</button></div>`)}
+function kopierenJa(){const a=montag(tag);aendern(()=>{for(let i=0;i<7;i++)D.team.forEach(p=>{const v=D.plan[plus(a,i)+'|'+p.id],k=plus(a,7+i)+'|'+p.id;if(v)D.plan[k]=v;else delete D.plan[k]});tag=plus(a,7)},'Woche übertragen');zu()}
+function teamF(id){const p=person(id)||{name:'',rolle:''};fenster(id?'Mitarbeiter ändern':'Neuer Mitarbeiter',`<label>Name</label><input id="fn" value="${esc(p.name)}"><label>Aufgabe</label><input id="fr" value="${esc(p.rolle)}"><div class="fuss"><button class="knopf haupt" onclick="teamS(${id})">Speichern</button>${id?`<button class="knopf weg" title="Entfernt die Person und ihre Einteilungen" onclick="teamW(${id})">Entfernen</button>`:''}</div>`)}
+function teamS(id){const n=$('#fn').value.trim(),r=$('#fr').value.trim();if(!n)return toast('Bitte einen Namen eintragen');aendern(()=>{if(id)Object.assign(person(id),{name:n,rolle:r});else D.team.push({id:neuId(D.team),name:n,rolle:r})},'Gespeichert');zu()}
+function teamW(id){aendern(()=>{D.team=D.team.filter(p=>p.id!==id);for(const k in D.plan)if(k.endsWith('|'+id))delete D.plan[k]},'Entfernt. Mit ↶ kommt die Person zurück.');zu()}
+const START='woche';function leerDaten(){D.plan={}}
+function googleRein(l,ers,a,b){let rest=0;if(ers)for(const k in D.plan){const t=k.slice(0,10);if(t>=a&&t<=b)delete D.plan[k]}const neu={};l.forEach(x=>{const k=x.t+'|'+x.p,w=x.st||{v:x.v,b:x.b},o=neu[k];if(!o||(typeof o==='string'&&x.v))neu[k]=w;else if(x.v&&(o.v!==x.v||o.b!==x.b)){rest++;if(x.v<o.v)neu[k]=w}});Object.assign(D.plan,neu);return rest}
+function googleListe(){const H=heute();return Object.entries(D.plan).filter(([k,e])=>k.slice(0,10)>=H&&e!=='F'&&person(+k.slice(11))).sort().map(([k,e])=>({uid:k.replace('|','-'),t:k.slice(0,10),v:e.v,b:e.b,titel:person(+k.slice(11)).name+(e.v?'':' '+ST[e][0])}))}
+function leerenJa(){aendern(()=>{D.plan={};delete D.beispiel},'Der Plan ist jetzt leer');zu()}
+</script></body></html>
